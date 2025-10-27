@@ -1,0 +1,8 @@
+{
+    "question_id": 2,
+    "question_text": "Prove that the square root of 2 is irrational. Show your proof with detailed explanations for each step.",
+    "submission_id": "q2_20250821_144825_c5a19f6d",
+    "timestamp": "20250821_144825",
+    "extracted_text": ">\nOnline C Compiler\nC\n\u25b8 https://www.youtub...\nOnline C Compiler\n+\nprogramiz.com/c-programming/online-compiler/\nProgramiz\nC Online Compiler\nmain.c\n151- for (int m = 0; m < size; m++) {\nprintf(\"%d \", arr[m]);\nprintf(\"\\n\");\n152\n153\n}\n154\n155\u25be\n156\n157\n158\nSave\nRun\nOutput\n/tmp/ab4UL1PUQN.o\nenter the values for index value 0\n2\nenter the values for index value 1\n3\n} else {\nprintf(\"Array is empty. Nothing to display. \\n\");\nenter the values for index value 2\n5\n}\nenter the values for index value 3\n1\n159\nU\n0\n0\nprintf(\"the new array is: \");\nfor (int n=0;n<3;n++){\n160-\n161\n162\n}\n163\nbreak;\n164\n165\n166\n167\nJS\n168\n}\n169\n-GO\n170\n171\nphp\n172\nreturn 0;\ndefault:\nprintf(\"%d\", arr[n]);\nprintf(\"Invalid choice. Please enter a valid option.\\n\");\nenter the values for index value 4\n6\nChoose operation:\n1. Insertion\n2. Deletion\n3. Insertion at specified position\n4. Find Minimum\n5. Find Maximum\n6. Sort Array\n7. deletion at specified position\nEnter your choice: 1\nEnter element to insert: 9\nElement inserted successfully.\nthe new array is: 93516|\n20\u00b0C\nHaze\n173}\n174\nHA\n\u0150\nSearch\nPRE\nH\n0\n\u00d7\nC Certification >\n>\nClear\nENG\nIN\n12:38\n09-02-2024",
+    "image_count": 1
+}

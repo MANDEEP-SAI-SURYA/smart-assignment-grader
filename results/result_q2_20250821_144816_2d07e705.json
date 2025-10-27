@@ -1,0 +1,8 @@
+{
+    "question_id": 2,
+    "question_text": "Prove that the square root of 2 is irrational. Show your proof with detailed explanations for each step.",
+    "submission_id": "q2_20250821_144816_2d07e705",
+    "timestamp": "20250821_144816",
+    "extracted_text": "Auto_Bookflow - Al-Powered Modular Book Editing Pipeline\nExcited to share Auto_Bookflow, a project we built to automate and streamline the book editing process\nusing LLMs-while keeping full human control over quality.\nWhat it does\nScrapes chapter text from an online source\nUses Al to rewrite & review content\nAllows human edits in multiple iterations\nTracks all versions in Markdown & ChromaDB\nLets you search or list past versions anytime\nTech Highlights\nLocal ChromaDB for version persistence\nAl processing & rewriting using free/open APIs\nTerminal-based human review interface\n> Supports API keys via .env for easy setup (Groq API free key works!)\nProject Structure - From scraping \u2192 Al writing \u2192 human editing \u2192 version history, all automated yet\nhuman-supervised.\nA huge thanks to @[Friend's Name] for collaborating and making this possible!\nGitHub Repo: [link here]\n#AI #BookEditing #LLM #OpenSource #MachineLearning #ChromaDB #Automation #Artificiallntelligence",
+    "image_count": 1
+}

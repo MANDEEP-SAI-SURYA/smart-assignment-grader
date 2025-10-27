@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Assignment Submission System</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding: 20px;
+            background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+            color: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+        
+        .instructions {
+            background-color: #fff;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            border-left: 4px solid #6a11cb;
+        }
+        
+        .instructions h2 {
+            color: #6a11cb;
+            margin-bottom: 15px;
+        }
+        
+        .instructions ul {
+            margin-left: 20px;
+        }
+        
+        .instructions li {
+            margin-bottom: 8px;
+        }
+        
+        .questions-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(550px, 1fr));
+            gap: 25px;
+        }
+        
+        .question-box {
+            background-color: white;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s ease;
+        }
+        
+        .question-box:hover {
+            transform: translateY(-5px);
+        }
+        
+        .question-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .question-number {
+            font-weight: bold;
+            color: #6a11cb;
+            font-size: 1.2rem;
+        }
+        
+        .question-text {
+            margin-bottom: 20px;
+            font-size: 1.1rem;
+            line-height: 1.5;
+        }
+        
+        .image-upload-area {
+            margin-bottom: 20px;
+        }
+        
+        .uploaded-images {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 15px;
+        }
+        
+        .image-preview {
+            position: relative;
+            width: 100px;
+            height: 100px;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+        
+        .image-preview img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .remove-image {
+            position: absolute;
+            top: 5px;
+            right: 5px;
+            background: rgba(255, 255, 255, 0.8);
+            border-radius: 50%;
+            width: 22px;
+            height: 22px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 12px;
+            color: #ff4757;
+        }
+        
+        .btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .btn-primary {
+            background-color: #6a11cb;
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background-color: #4e0da9;
+        }
+        
+        .btn-secondary {
+            background-color: #fd9644;
+            color: white;
+        }
+        
+        .btn-secondary:hover {
+            background-color: #f57c1e;
+        }
+        
+        .btn i {
+            margin-right: 8px;
+        }
+        
+        .evaluation-result {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 8px;
+            background-color: #f8f9fa;
+            display: none;
+        }
+        
+        .result-header {
+            font-weight: bold;
+            margin-bottom: 10px;
+            color: #2c3e50;
+        }
+        
+        .ocr-text {
+            white-space: pre-wrap;
+            background-color: white;
+            padding: 15px;
+            border-radius: 6px;
+            border: 1px solid #eee;
+            max-height: 200px;
+            overflow-y: auto;
+        }
+        
+        .file-input {
+            display: none;
+        }
+        
+        .upload-btn {
+            background-color: #4cd964;
+            color: white;
+        }
+        
+        .upload-btn:hover {
+            background-color: #3cb054;
+        }
+        
+        .action-buttons {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 40px;
+            padding: 20px;
+            color: #6c757d;
+            font-size: 0.9rem;
+        }
+        
+        @media (max-width: 768px) {
+            .questions-container {
+                grid-template-columns: 1fr;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Assignment Submission Portal</h1>
+            <p class="subtitle">Upload your answers as images for each question</p>
+        </header>
+        
+        <div class="instructions">
+            <h2>Instructions</h2>
+            <ul>
+                <li>For each question, upload one or more images of your answer</li>
+                <li>Click "Add Image" to upload images for a question</li>
+                <li>You can upload multiple images for a single question</li>
+                <li>Click "Evaluate" to process your answer for each question</li>
+                <li>After evaluation, the extracted text will be displayed</li>
+                <li>All images and results are saved to your browser's local storage</li>
+            </ul>
+        </div>
+        
+        <div class="questions-container">
+            <!-- Question 1 -->
+            <div class="question-box">
+                <div class="question-header">
+                    <span class="question-number">Question 1</span>
+                    <span class="marks">(5 points)</span>
+                </div>
+                <div class="question-text">
+                    <p>Solve the following differential equation: dy/dx = x² + 3x - 5. Show all your steps clearly.</p>
+                </div>
+                <div class="image-upload-area">
+                    <input type="file" accept="image/*" class="file-input" id="file-input-1" multiple>
+                    <button class="btn btn-primary" onclick="triggerFileInput(1)">
+                        <i class="fas fa-plus"></i> Add Image
+                    </button>
+                    <div class="uploaded-images" id="uploaded-images-1"></div>
+                </div>
+                <div class="action-buttons">
+                    <button class="btn btn-secondary" onclick="evaluateQuestion(1)">
+                        <i class="fas fa-check-circle"></i> Evaluate
+                    </button>
+                </div>
+                <div class="evaluation-result" id="evaluation-result-1">
+                    <div class="result-header">Extracted Text:</div>
+                    <div class="ocr-text" id="ocr-text-1">No evaluation performed yet.</div>
+                </div>
+            </div>
+            
+            <!-- Question 2 -->
+            <div class="question-box">
+                <div class="question-header">
+                    <span class="question-number">Question 2</span>
+                    <span class="marks">(10 points)</span>
+                </div>
+                <div class="question-text">
+                    <p>Prove that the square root of 2 is irrational. Show your proof with detailed explanations for each step.</p>
+                </div>
+                <div class="image-upload-area">
+                    <input type="file" accept="image/*" class="file-input" id="file-input-2" multiple>
+                    <button class="btn btn-primary" onclick="triggerFileInput(2)">
+                        <i class="fas fa-plus"></i> Add Image
+                    </button>
+                    <div class="uploaded-images" id="uploaded-images-2"></div>
+                </div>
+                <div class="action-buttons">
+                    <button class="btn btn-secondary" onclick="evaluateQuestion(2)">
+                        <i class="fas fa-check-circle"></i> Evaluate
+                    </button>
+                </div>
+                <div class="evaluation-result" id="evaluation-result-2">
+                    <div class="result-header">Extracted Text:</div>
+                    <div class="ocr-text" id="ocr-text-2">No evaluation performed yet.</div>
+                </div>
+            </div>
+            
+            <!-- Question 3 -->
+            <div class="question-box">
+                <div class="question-header">
+                    <span class="question-number">Question 3</span>
+                    <span class="marks">(7 points)</span>
+                </div>
+                <div class="question-text">
+                    <p>Calculate the area of the region bounded by the curves y = x² and y = 2x - x². Include a graph showing the region.</p>
+                </div>
+                <div class="image-upload-area">
+                    <input type="file" accept="image/*" class="file-input" id="file-input-3" multiple>
+                    <button class="btn btn-primary" onclick="triggerFileInput(3)">
+                        <i class="fas fa-plus"></i> Add Image
+                    </button>
+                    <div class="uploaded-images" id="uploaded-images-3"></div>
+                </div>
+                <div class="action-buttons">
+                    <button class="btn btn-secondary" onclick="evaluateQuestion(3)">
+                        <i class="fas fa-check-circle"></i> Evaluate
+                    </button>
+                </div>
+                <div class="evaluation-result" id="evaluation-result-3">
+                    <div class="result-header">Extracted Text:</div>
+                    <div class="ocr-text" id="ocr-text-3">No evaluation performed yet.</div>
+                </div>
+            </div>
+            
+            <!-- Question 4 -->
+            <div class="question-box">
+                <div class="question-header">
+                    <span class="question-number">Question 4</span>
+                    <span class="marks">(8 points)</span>
+                </div>
+                <div class="question-text">
+                    <p>Explain the concept of Newton's Laws of Motion and provide real-world examples for each law.</p>
+                </div>
+                <div class="image-upload-area">
+                    <input type="file" accept="image/*" class="file-input" id="file-input-4" multiple>
+                    <button class="btn btn-primary" onclick="triggerFileInput(4)">
+                        <i class="fas fa-plus"></i> Add Image
+                    </button>
+                    <div class="uploaded-images" id="uploaded-images-4"></div>
+                </div>
+                <div class="action-buttons">
+                    <button class="btn btn-secondary" onclick="evaluateQuestion(4)">
+                        <i class="fas fa-check-circle"></i> Evaluate
+                    </button>
+                </div>
+                <div class="evaluation-result" id="evaluation-result-4">
+                    <div class="result-header">Extracted Text:</div>
+                    <div class="ocr-text" id="ocr-text-4">No evaluation performed yet.</div>
+                </div>
+            </div>
+        </div>
+        <div style="text-align:center; margin-top:40px;">
+    <button class="btn btn-primary" onclick="submitAssignment()">
+        <i class="fas fa-paper-plane"></i> Submit Assignment
+    </button>
+</div>
+
+        <footer>
+            <p>© 2023 Assignment Submission System | Images and results are stored locally in your browser</p>
+        </footer>
+    </div>
+
+    <script>
+        // Initialize question data
+        const questions = {
+            1: { text: "Solve the following differential equation: dy/dx = x² + 3x - 5. Show all your steps clearly.", images: [] },
+            2: { text: "Prove that the square root of 2 is irrational. Show your proof with detailed explanations for each step.", images: [] },
+            3: { text: "Calculate the area of the region bounded by the curves y = x² and y = 2x - x². Include a graph showing the region.", images: [] },
+            4: { text: "Explain the concept of Newton's Laws of Motion and provide real-world examples for each law.", images: [] }
+        };
+        
+        // Trigger file input when button is clicked
+        function triggerFileInput(questionId) {
+            document.getElementById(`file-input-${questionId}`).click();
+        }
+        
+        // Initialize event listeners for file inputs
+        document.addEventListener('DOMContentLoaded', function() {
+            for (let i = 1; i <= 4; i++) {
+                const fileInput = document.getElementById(`file-input-${i}`);
+                fileInput.addEventListener('change', function(event) {
+                    handleImageUpload(event, i);
+                });
+                
+                // Load any previously saved data
+                loadSavedData(i);
+            }
+        });
+        
+        // Handle image upload and preview
+        function handleImageUpload(event, questionId) {
+            const files = event.target.files;
+            const uploadedImagesContainer = document.getElementById(`uploaded-images-${questionId}`);
+            
+            for (let i = 0; i < files.length; i++) {
+                const file = files[i];
+                const reader = new FileReader();
+                
+                reader.onload = function(e) {
+                    const imageData = e.target.result;
+                    
+                    // Create image preview
+                    const imagePreview = document.createElement('div');
+                    imagePreview.className = 'image-preview';
+                    
+                    const img = document.createElement('img');
+                    img.src = imageData;
+                    
+                    const removeBtn = document.createElement('div');
+                    removeBtn.className = 'remove-image';
+                    removeBtn.innerHTML = '<i class="fas fa-times"></i>';
+                    removeBtn.onclick = function() {
+                        imagePreview.remove();
+                        // Remove from questions data
+                        questions[questionId].images = questions[questionId].images.filter(img => img !== imageData);
+                        saveToLocalStorage(questionId);
+                    };
+                    
+                    imagePreview.appendChild(img);
+                    imagePreview.appendChild(removeBtn);
+                    uploadedImagesContainer.appendChild(imagePreview);
+                    
+                    // Save to questions data
+                    questions[questionId].images.push(imageData);
+                    saveToLocalStorage(questionId);
+                };
+                
+                reader.readAsDataURL(file);
+            }
+            
+            // Reset the file input
+            event.target.value = '';
+        }
+        
+        // Save question data to local storage
+        function saveToLocalStorage(questionId) {
+            localStorage.setItem(`question_${questionId}`, JSON.stringify(questions[questionId]));
+        }
+        
+        // Load saved data from local storage
+        function loadSavedData(questionId) {
+            const savedData = localStorage.getItem(`question_${questionId}`);
+            if (savedData) {
+                const data = JSON.parse(savedData);
+                questions[questionId] = data;
+                
+                // Display saved images
+                const uploadedImagesContainer = document.getElementById(`uploaded-images-${questionId}`);
+                uploadedImagesContainer.innerHTML = '';
+                
+                data.images.forEach(imageData => {
+                    const imagePreview = document.createElement('div');
+                    imagePreview.className = 'image-preview';
+                    
+                    const img = document.createElement('img');
+                    img.src = imageData;
+                    
+                    const removeBtn = document.createElement('div');
+                    removeBtn.className = 'remove-image';
+                    removeBtn.innerHTML = '<i class="fas fa-times"></i>';
+                    removeBtn.onclick = function() {
+                        imagePreview.remove();
+                        // Remove from questions data
+                        questions[questionId].images = questions[questionId].images.filter(img => img !== imageData);
+                        saveToLocalStorage(questionId);
+                    };
+                    
+                    imagePreview.appendChild(img);
+                    imagePreview.appendChild(removeBtn);
+                    uploadedImagesContainer.appendChild(imagePreview);
+                });
+                
+                // Load saved OCR text if exists
+                const savedOCR = localStorage.getItem(`ocr_${questionId}`);
+                if (savedOCR) {
+                    document.getElementById(`ocr-text-${questionId}`).textContent = savedOCR;
+                    document.getElementById(`evaluation-result-${questionId}`).style.display = 'block';
+                }
+            }
+        }
+        function submitAssignment() {
+    // Collect all OCR results from localStorage
+    let answers = {};
+    for (let i = 1; i <= 4; i++) {
+        let ocr = localStorage.getItem(`ocr_${i}`);
+        if (ocr) {
+            answers[i] = ocr;
+        }
+    }
+
+    if (Object.keys(answers).length === 0) {
+        alert("No answers to submit. Please evaluate first.");
+        return;
+    }
+
+    fetch("http://localhost:5000/api/submit", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ answers })
+    })
+    .then(res => res.json())
+    .then(data => {
+        console.log("Server response:", data);
+        if (data.redirect_url) {
+    // Navigate to report page
+    window.location.href = data.redirect_url;}
+    })
+    .catch(err => alert("Error submitting: " + err.message));
+}
+
+        
+        // Evaluate question (simulate OCR process)
+        function evaluateQuestion(questionId) {
+            if (questions[questionId].images.length === 0) {
+                alert('Please upload at least one image for evaluation.');
+                return;
+            }
+            
+            // Show loading state
+            const ocrTextElement = document.getElementById(`ocr-text-${questionId}`);
+            ocrTextElement.textContent = "Processing images... (this would connect to a Flask backend in a real application)";
+            document.getElementById(`evaluation-result-${questionId}`).style.display = 'block';
+            
+            // Replace the setTimeout simulation with this actual API call
+fetch(`http://localhost:5000/api/upload/${questionId}`, {
+    method: 'POST',
+    headers: {
+        'Content-Type': 'application/json',
+    },
+    body: JSON.stringify({
+        images: questions[questionId].images
+    })
+})
+.then(response => response.json())
+.then(data => {
+    if (data.error) {
+        ocrTextElement.textContent = `Error: ${data.error}`;
+    } else {
+        ocrTextElement.textContent = data.extracted_text;
+        // Save to local storage
+        localStorage.setItem(`ocr_${questionId}`, data.extracted_text);
+    }
+})
+.catch(error => {
+    ocrTextElement.textContent = `Network error: ${error.message}`;
+});
+        }
+    </script>
+</body>
+</html>
